@@ -5044,13 +5044,6 @@ static const struct pci_dev_acs_enabled {
 	{ PCI_VENDOR_ID_ZHAOXIN, PCI_ANY_ID, pci_quirk_zhaoxin_pcie_ports_acs },
 	/* Wangxun nics */
 	{ PCI_VENDOR_ID_WANGXUN, PCI_ANY_ID, pci_quirk_wangxun_nic_acs },
-#ifdef CONFIG_ARCH_PHYTIUM
-	/* because PLX switch Vendor id is 0x10b5 on phytium cpu */
-	{ 0x10b5, PCI_ANY_ID, pci_quirk_xgene_acs },
-	/* because rootcomplex Vendor id is 0x17cd on phytium cpu */
-	{ 0x17cd, PCI_ANY_ID, pci_quirk_xgene_acs },
-	{ 0x1db7, PCI_ANY_ID, pci_quirk_xgene_acs },
-#endif
 	/* Mucse multi-function devices */
 	{ PCI_VENDOR_ID_MUCSE, 0x1000, pci_quirk_mf_endpoint_acs },
 	{ PCI_VENDOR_ID_MUCSE, 0x1c00, pci_quirk_mf_endpoint_acs },
