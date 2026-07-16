@@ -141,7 +141,9 @@ static bool blk_mq_check_inflight_with_stat(struct blk_mq_hw_ctx *hctx,
 				rq->part->stat_time - stat_time :
 				rq->part->stat_time - rq->start_time_ns;
 
+			part_stat_lock();
 			part_stat_add(rq->part, nsecs[sgrp], duation);
+			part_stat_unlock();
 		}
 	}
 

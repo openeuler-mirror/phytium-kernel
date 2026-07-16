@@ -1432,10 +1432,8 @@ static void part_get_stat_info(struct hd_struct *hd, struct disk_stats *stat,
 	struct request_queue *q = part_to_disk(hd)->queue;
 	if (queue_is_mq(q)) {
 		mutex_lock(&part_to_dev(hd)->mutex);
-		part_stat_lock();
 		part_set_stat_time(hd);
 		*inflight = blk_mq_in_flight_with_stat(q, hd);
-		part_stat_unlock();
 		mutex_unlock(&part_to_dev(hd)->mutex);
 	} else {
 		*inflight = part_in_flight(hd);
